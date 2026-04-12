@@ -96,7 +96,29 @@ export default (() => {
           } else {
             return resource
           }
-        })}
+        })}{/* 商业化暗号锁 - 目标暗号：lili2026 */}
+<script dangerouslySetInnerHTML={{ __html: `
+  (function() {
+    // 排除本地预览环境，只在正式域名生效
+    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      const THE_KEY = "lili2026"; 
+      
+      // 检查浏览器缓存
+      if (localStorage.getItem("quartz_access") !== THE_KEY) {
+        const userInput = prompt("🔓 亲密关系心理学知识库 (V3.1)\\n\\n本库包含 1901 条深度笔记，需暗号解锁。\\n付费及获取暗号请加主理人微信：[你的微信号]\\n\\n请输入 16 位验证暗号：");
+        
+        if (userInput === THE_KEY) {
+          localStorage.setItem("quartz_access", THE_KEY);
+          alert("验证成功！欢迎进入探索。");
+        } else {
+          alert("暗号错误，请重新获取。");
+          // 输错后跳转，防止刷屏
+          window.location.href = "about:blank"; 
+        }
+      }
+    }
+  })();
+` }} />
       </head>
     )
   }
